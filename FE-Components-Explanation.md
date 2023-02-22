@@ -1,7 +1,5 @@
 # FE Components Explanation
 
-[toc]
-
 ## [atoms]
 
 - **Modal**
