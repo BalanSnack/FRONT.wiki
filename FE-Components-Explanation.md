@@ -2,138 +2,191 @@
 
 [toc]
 
-## atoms
+## [atoms]
 
-### common
+- **Modal**
 
-#### Modal
+  - 적용할 내용
+    - 닫기 버튼
+    - 회색 반투명 배경
+    - children
 
-
-
-#### Logo
-
-- props
-  - size
-
- 
-
-#### Input
+  - props
+    - isOpen
+    - width(optional)
+    - height(optional) 
 
 
-
-#### MyIcon
-
-
-
-#### MyText
+- **Logo**
+  - props
+    - size
 
 
+- **MyInput**
 
-#### SquareBtn
+  - 적용할 내용
+    - clear button(optional)
 
-- 사용하는 atoms
-  - MyText
-  - MyIcon
-- 적용할 내용
-  - border-radius
-  - isSelected
-  - padding
-  - margin
-- props
-  - width(optional)
-  - height(optional)
-  - font-size(sm, md, lg => 기준 세워서 설정)
-  - theme
-
-#### CardBtn
-
-- 사용하는 atoms
-  - MyText
-  - MyIcon
-- 적용할 내용
-  - padding
-  - margin
-- props
-  - width(optional)
-  - height(optional)
-  - font-size
-
-#### LongBtn
-
-- 프레임 만들어서 MyDiv처럼 사용
-
-  - children 받아서 내부 렌더링
-
-    ```js
-    <LongBtn>{children}</LognBtn>
-    ```
-
-- props
-
-  - isSelected
+  - props
+    - value, inputHandler
+    - isClearShown(optional) 
 
 
+- **MyTextArea**
 
-## molecules
+  - 적용할 내용
+    - 2줄까지 보여주고 그 이상으로 넘어가면 스크롤
 
-### common/
+  - props
+    - value, inputHandler
 
-#### Input
 
-#### Comment  
+- **MyIcon**
+
+- **MyText**
+
+- **SquareBtn**
+
+  - 사용하는 atoms
+    - MyText
+    - MyIcon
+
+  - 적용할 내용
+    - border-radius
+    - isSelected
+    - padding
+    - margin
+
+  - props
+    - width(optional)
+    - height(optional)
+    - font-size(sm, md, lg => 기준 세워서 설정)
+    - theme
+
+
+- **CardBtn**
+
+  - 사용하는 atoms
+    - MyText
+    - MyIcon
+
+  - 적용할 내용
+    - padding
+    - margin
+
+  - props
+    - width(optional)
+    - height(optional)
+    - font-size
+
+
+- **LongBtn**
+
+  - 프레임 만들어서 MyDiv처럼 사용
+
+    - children 받아서 내부 렌더링
+
+      ```js
+      <span>{children}</span>
+      ```
+
+
+  - props
+
+    - isSelected
+
+
+
+
+## [molecules]
+
+### comment/
+
+- **CommentTable**
+
+- **Comment**
+
+- **CommentInput**
 
 
 
 ### navbar/
 
-#### NavBar
-
-#### ActiveNavBar
-
-#### NonActiveNavBar 
-
-#### NavBarItem
+- **NavBar**
+  - NavBar 완성본
 
 
+- **ActiveNavBar**
+- **NonActiveNavBar** 
+- **NavBarItem**
 
-### pagination
+
+
+### pagination/
+
+- **pagination**
 
 
 
 ### modal/
 
-#### reportModal
+- **reportModal**
+- **loginModal**
+- **confirmModal**
+- **emojiModal**
 
-#### loginModal
+ 
 
-#### confirmModal
-
-#### emojiModal
-
-
-
-## organisms
+## [organisms]
 
 ### common/
 
-#### ReasonForReportBtn
+- **ReasonForReportBtn**
 
-#### MyPageItemBtn
+- **MyPageItemBtn**
 
-#### GameCreateCard
+- **GameCreateCard** 
 
 
 
-## pages
+### myPageContent/
 
- ### Main
+- **MyInfoItemBtn**
 
-### Login
+- **MyInfoCotentTable**
 
-### Game
 
-### CreateGame
 
-### MyPage
+## [pages]
 
-### NotFound404
+**MainPage.tsx**
+
+### Game/
+
+- **GamePage.tsx**
+  - `path: /:gameId/?now-page=hot`
+
+
+- **GameCreateOrUpdatePage.tsx**
+
+  - `path: /game/create`
+
+  - `path: /:gameId/update`
+
+
+
+
+### Category/ 
+
+- **CategoryContentPage.tsx**
+  - `path: /category/:categoryName`
+
+
+- **CategoryListPage.tsx**
+  - `path: /category`
+
+
+
+**MyInfoPage.tsx**
+
+**NotFound404Page.tsx**
