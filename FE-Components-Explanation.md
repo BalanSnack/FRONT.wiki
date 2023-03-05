@@ -19,6 +19,7 @@
   - props
     - size
 
+- **MyText**
 
 - **MyInput**
 
