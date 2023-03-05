@@ -1,48 +1,56 @@
-<<추후 수정 예정>>
-# Git Branch 전략
+## 코드 컨벤션
+- ES Lint 설정
 
-## Git Flow 전략
+  ```
+  module.exports = {
+    singleQuote: false, /** ("") ('') 선택*/
+    trailingComma: 'all', // 객체의 마지막 값 뒤에 콤마 붙일지
+    printWidth: 100, /** 글자 수 넘어가면 줄 바꿈하는 기준인 듯*/
+    semi: true, /** semicolon(;) 여부 */
+  }
+  ```
 
-- master : 제품으로 출시될 수 있는 브랜치
-- develop : 다음 출시 버전을 개발하는 브랜치
-- feature : 기능을 개발하는 브랜치
-- docs : 문서 작업하는 브랜치
+- 함수 선언 컨벤션
 
-## Branch 규칙
+  ```js
+  // #1 (컴포넌트에 문제가 없다면 이 방법으로)
+  export default function a() {
+      //...
+  }
+  
+  // #2 (다른 함수 선언 과정에서는 호이스팅 이슈 방지를 위해 화살표 함수로)
+  const a = () => {}
+  export default a
+  
+  // 이 부분은 나중에 문제 발견되면 수정할 수 있으니까 일단 1번(컴포넌트), 2번(함수)
+  ```
 
-- feat/기능
-- **ex) feat/login**
+  
 
-## Commit 규칙
+## 브랜치 컨벤션
 
-- [FEATURE] : 새로운 기능 추가
-- [BUG] : 버그 수정
-- [DOCS] : 문서 수정
-- [STYLE] : 코드 포맷팅, 세미콜론 누락, 코드 변경이 없는 경우
-- [DESIGN] : CSS 수정
-- [REFACTOR] : 코드 리펙토링
-- [TEST] : 테스트 코드, 리펙토링 테스트 코드 추가
-- [CHORE] : 빌드 업무 수정, 패키지 매니저 수정
+- Git Flow 전략
+  - main: 제품으로 출시될 수 있는 브랜치
+  - dev : 다음 출시 버전을 개발하는 브랜치
+  - feat : 기능을 개발하는 브랜치
+  - hotfix : 출시 이후 버그 수정 브랜치
+- Branch 규칙
+  - `feat/"기능명"`
+  - `hotfix/"기능명"`
+  - ex) `feat/login`
 
-## MR 규칙
 
-- 브랜치 이름 쓰기
 
-## Commit 규칙
+## 커밋 컨벤션
+> 커밋 단위: `기능_feature` 단위로 기준은 잡지만, 개인마다 알아서
 
-> 태그
+- 본인이 리뷰한다고 생각했을 때 적당한 분량으로 작성
 
-- ADD : 파일 처음으로 등록한 경우
-- UPDATE : 로직 수정이 있을 경우
-- DESIGN : CSS 변경만 있을 경우
-- REFACTOR : 로직 변경 없이 리팩토링만 한 경우
-- FIX : 버그 수정한 경우
-- DELETE : 파일이 삭제된 경우
-- DOCS : md 관련 커밋일 경우
-- FEATURE : 기능 추가될 경우
-- RENAME : 파일 이름 바꿨을 경우
+  ```bash
+  git commit -m "feature: 기능명
+  	body
+  	footer
+  "
+  ```
 
-> 예시
-
-- 태그 | 내용
-  - **ex) REFACTOR | Refactor login page**
+- 리뷰 활발히 진행할 것
